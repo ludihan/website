@@ -27,7 +27,8 @@ usePageSeo({
 </script>
 
 <template>
-  <PageIntro :title="a.title">
+  <div>
+    <PageIntro :title="a.title">
     <dl class="facts">
       <div v-for="f in t.facts" :key="f.label">
         <dt>{{ f.label }}</dt>
@@ -51,7 +52,7 @@ usePageSeo({
         <span class="focus-no">{{ String.fromCharCode(97 + i) }}</span>
         <h3>{{ f.title }}</h3>
         <p>{{ f.text }}</p>
-        <Tags :items="f.tags" />
+        <TagList :items="f.tags" />
       </article>
     </div>
   </section>
@@ -70,4 +71,5 @@ usePageSeo({
     <SectionHead :n="4" :title="t.skillsTitle" />
     <SkillsList :labels="t.skillLabels" :languages="{ title: a.languagesTitle, items: a.languages }" />
   </section>
+  </div>
 </template>

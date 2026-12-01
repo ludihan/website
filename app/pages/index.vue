@@ -16,9 +16,9 @@ useSeoMeta({
 
 useHead({
   link: [
-    { rel: 'canonical', href: `${site.url}/` },
-    ...locales.map(l => ({ rel: 'alternate', hreflang: l, href: `${site.url}/${l}` })),
-    { rel: 'alternate', hreflang: 'x-default', href: `${site.url}/` },
+    { rel: 'canonical' as const, href: `${site.url}/` },
+    ...locales.map(l => ({ rel: 'alternate' as const, hreflang: l, href: `${site.url}/${l}` })),
+    { rel: 'alternate' as const, hreflang: 'x-default', href: `${site.url}/` },
   ],
   script: [
     { innerHTML: redirectScript },

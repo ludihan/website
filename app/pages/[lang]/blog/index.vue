@@ -40,7 +40,8 @@ usePageSeo({
 </script>
 
 <template>
-  <PageIntro :title="dict.sections.blog">
+  <div>
+    <PageIntro :title="dict.sections.blog">
     <p class="statement">{{ dict.meta.blogDescription }}</p>
   </PageIntro>
 
@@ -71,5 +72,6 @@ usePageSeo({
         {{ dict.blog.rss }}
       </a>
     </p>
+  </div>
   </div>
 </template>

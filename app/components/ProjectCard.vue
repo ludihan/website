@@ -33,7 +33,7 @@ const text = computed(() => props.project.text[props.lang])
         <div>
           <dt>{{ dict.stack }}</dt>
           <dd>
-            <Tags :items="project.stack" />
+            <TagList :items="project.stack" />
           </dd>
         </div>
         <div>

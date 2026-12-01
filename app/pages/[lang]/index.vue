@@ -29,12 +29,13 @@ usePageSeo({
 </script>
 
 <template>
-  <!--
-    The cover: a full-bleed ultramarine poster. An information line across the top, the
-    name stacked in two lines at the bottom left, the statement on the same baseline at the
-    bottom right.
-  -->
-  <section class="cover">
+  <div>
+    <!--
+      The cover: a full-bleed ultramarine poster. An information line across the top, the
+      name stacked in two lines at the bottom left, the statement on the same baseline at the
+      bottom right.
+    -->
+    <section class="cover">
     <dl class="cover-info grid">
       <div>
         <dt>{{ t.facts[0]?.label }}</dt>
@@ -99,4 +100,5 @@ usePageSeo({
       </li>
     </ol>
   </section>
+  </div>
 </template>

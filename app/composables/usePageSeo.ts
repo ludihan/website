@@ -59,26 +59,26 @@ export function usePageSeo(options: PageSeoOptions) {
   useHead(() => {
     const alternateLinks = [
       ...locales.map(l => ({
-        rel: 'alternate',
+        rel: 'alternate' as const,
         hreflang: l,
         href: `${site.url}/${l}${path.value}`,
       })),
       {
-        rel: 'alternate',
+        rel: 'alternate' as const,
         hreflang: 'x-default',
         href: path.value === '' ? `${site.url}/` : `${site.url}/en${path.value}`,
       },
       {
-        rel: 'canonical',
+        rel: 'canonical' as const,
         href: canonicalUrl.value,
       },
       {
-        rel: 'alternate',
-        type: 'application/rss+xml',
+        rel: 'alternate' as const,
+        type: 'application/rss+xml' as const,
         href: `${site.url}/${lang.value}/blog/rss.xml`,
       },
       ...(options.preconnect ?? []).map(href => ({
-        rel: 'preconnect',
+        rel: 'preconnect' as const,
         href,
       })),
     ]
@@ -86,7 +86,7 @@ export function usePageSeo(options: PageSeoOptions) {
     const scripts = jsonLd.value
       ? [{
           key: `jsonld-${path.value || 'home'}`,
-          type: 'application/ld+json',
+          type: 'application/ld+json' as const,
           innerHTML: serializeJsonLd(jsonLd.value),
         }]
       : []

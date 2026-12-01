@@ -17,7 +17,7 @@ defineProps<{
       :place="r.place"
     >
       <p>{{ r.summary }}</p>
-      <Tags :items="r.stack" />
+      <TagList :items="r.stack" />
     </ResumeRow>
   </div>
 </template>

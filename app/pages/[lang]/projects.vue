@@ -52,16 +52,18 @@ usePageSeo({
 </script>
 
 <template>
-  <PageIntro :title="dict.sections.projects" />
-  <div class="projects">
-    <ProjectCard
-      v-for="(p, i) in projects"
-      :key="p.id"
-      :project="p"
-      :n="i + 1"
-      :lang="lang"
-      :dict="dict.projects"
-      :priority="i === 0"
-    />
+  <div>
+    <PageIntro :title="dict.sections.projects" />
+    <div class="projects">
+      <ProjectCard
+        v-for="(p, i) in projects"
+        :key="p.id"
+        :project="p"
+        :n="i + 1"
+        :lang="lang"
+        :dict="dict.projects"
+        :priority="i === 0"
+      />
+    </div>
   </div>
 </template>

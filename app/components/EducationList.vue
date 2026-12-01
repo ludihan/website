@@ -22,7 +22,7 @@ defineProps<{
         <p v-if="courseworkLabel && entry.summary">{{ entry.summary }}</p>
         <template v-if="courseworkLabel && entry.coursework">
           <p class="row-label">{{ courseworkLabel }}</p>
-          <Tags :items="entry.coursework" />
+          <TagList :items="entry.coursework" />
         </template>
       </template>
     </ResumeRow>

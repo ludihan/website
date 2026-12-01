@@ -37,9 +37,11 @@ useHead(() => ({
 </script>
 
 <template>
-  <SiteHeader :lang="lang" />
-  <main id="content" class="page">
-    <slot />
-  </main>
-  <SiteFooter :lang="lang" />
+  <div class="layout-shell">
+    <SiteHeader :lang="lang" />
+    <main id="content" class="page">
+      <slot />
+    </main>
+    <SiteFooter :lang="lang" />
+  </div>
 </template>

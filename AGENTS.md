@@ -50,7 +50,7 @@ comment summarises the rules below.
   pulled left by its side bearing (`margin-left: -0.035em` up to `-0.065em`) so the stem meets
   the column edge, and punctuation hangs into the margin where the browser supports
   `hanging-punctuation`. Tech lists are plain comma-separated
-  text (`app/components/Tags.vue`), never chips.
+  text (`app/components/TagList.vue`), never chips.
 
 ## Components
 

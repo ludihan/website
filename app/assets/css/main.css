@@ -29,7 +29,8 @@ svg {
   display: block;
 }
 
-#__nuxt {
+#__nuxt,
+.layout-shell {
   display: contents;
 }
 

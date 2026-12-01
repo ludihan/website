@@ -19,7 +19,7 @@ const rows = computed(() => [
   <div class="rows">
     <div v-for="row in rows" :key="row.title" class="row skill-row grid">
       <h3>{{ row.title }}</h3>
-      <Tags :items="row.items" />
+      <TagList :items="row.items" />
     </div>
   </div>
 </template>
