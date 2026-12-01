@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "projects": "projects",
+    "blog": "blog",
+    "about": "about",
+    "label": "Main"
+  },
+  "sections": {
+    "blog": "Blog",
+    "projects": "Projects"
+  },
+  "language": "Language",
+  "skip": "Skip to content",
+  "projects": {
+    "features": "Highlights",
+    "stack": "Built with",
+    "source": "Source code",
+    "license": "License",
+    "enlarge": "Enlarge image",
+    "close": "Close",
+    "prev": "Previous image",
+    "next": "Next image",
+    "period": "Timeline",
+    "show": "Show screenshot",
+    "screenshots": "Screenshots"
+  },
+  "meta": {
+    "homeTitle": "Lucca Han | Software Engineer (TypeScript, React, Next.js, Node.js, Go, Python)",
+    "homeDescription": "Software engineer in Manaus, Brazil (UTC−4). TypeScript, React, Next.js, Node.js, Go and Python. Computer Science graduate.",
+    "aboutDescription": "Computer Science graduate and software engineer with experience in web development, DevOps and automation. Experience, education and skills.",
+    "projectsDescription": "Selected projects by Lucca Han: a music tracker with modular synths in Rust, a real-time chat in Elixir and Phoenix LiveView and a local-first inventory app in React Native.",
+    "blogDescription": "Articles by Lucca Han on web development, Linux and systems programming.",
+    "ogAlt": "Lucca Han, Software Engineer"
+  },
+  "blog": {
+    "empty": "No posts yet.",
+    "back": "← All posts",
+    "minRead": "min read",
+    "newer": "Newer",
+    "older": "Older",
+    "rss": "RSS feed"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "lead": "There’s nothing at this address. The page may have moved, or the link may have a typo.",
+    "home": "Back to home",
+    "projects": "See projects",
+    "blog": "Read the blog"
+  },
+  "ui": {
+    "localTime": "Local time",
+    "contact": "Contact",
+    "index": "Selected work",
+    "period": "Period",
+    "stack": "Stack",
+    "viewAll": "All projects",
+    "currently": "Currently",
+    "fig": "Fig.",
+    "source": "Source",
+    "top": "Back to top"
+  }
+}
