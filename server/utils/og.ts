@@ -40,8 +40,9 @@ export async function renderOgPng({ kicker, title, subtitle }: OgCard): Promise<
     type: 'div',
     props: {
       style: {
-        width: '100%',
-        height: '100%',
+        width: ogSize.width,
+        height: ogSize.height,
+        boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
