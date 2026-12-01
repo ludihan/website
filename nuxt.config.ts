@@ -14,7 +14,7 @@ function discoverBlogRoutes(): string[] {
       const source = fs.readFileSync(path.join(dir, file), 'utf8')
       if (/^---[\s\S]*?^draft:\s*true\s*$[\s\S]*?^---/m.test(source)) continue
       const slug = file.replace(/\.md$/, '')
-      routes.push(`/${lang}/blog/${slug}`, `/og/${lang}/blog-${slug}.png`)
+      routes.push(`/${lang}/blog/${slug}`)
     }
   }
   return routes
@@ -28,7 +28,6 @@ const prerenderRoutes = [
   ...locales.flatMap(lang => [
     ...staticPages.map(p => `/${lang}${p}`),
     `/${lang}/blog/rss.xml`,
-    ...staticPages.map(p => `/og/${lang}/${p === '' ? 'home' : p.slice(1)}.png`),
   ]),
   ...discoverBlogRoutes(),
 ]

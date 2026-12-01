@@ -10,7 +10,7 @@ comment summarises the rules below.
 
 - **Typeface.** Inter, a neo-grotesk in the Helvetica line, for everything, self-hosted via
   `@nuxt/fonts` (`nuxt.config.ts`). Two weights only, 400 and 700; there is no 500 or 600. Geist Mono only
-  for code in blog posts. The Open Graph images (`server/utils/og.ts`) use Inter too.
+  for code in blog posts. The Open Graph images (`modules/og-images.ts`) use Inter too.
 - **Type scale.** Ratio 1.5, as tokens: `--t-cap` 13px (labels, captions, dates in tables),
   `--t-1` 16px (body), `--t-2` 24px, `--t-3` 36px, `--t-4` 54px, `--t-5` 81px. `--t-2` to
   `--t-5` are fluid and shrink on small screens. Only three sizes sit outside the scale, all
