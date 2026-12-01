@@ -71,4 +71,19 @@ export default defineNuxtConfig({
       routes: prerenderRoutes,
     },
   },
+
+  hooks: {
+    // Workaround for Nuxt 4.7 setting Vite's deprecated `css.devSourcemap` under Vite 8.
+    'vite:extendConfig'(config) {
+      if (config.css && 'devSourcemap' in config.css) {
+        const cssSourcemap = Boolean(config.css.devSourcemap)
+        delete config.css.devSourcemap
+        const mutable = config as { dev?: { sourcemap?: boolean | { css?: boolean } } }
+        mutable.dev ??= {}
+        if (typeof mutable.dev.sourcemap !== 'boolean') {
+          mutable.dev.sourcemap = { ...mutable.dev.sourcemap, css: cssSourcemap }
+        }
+      }
+    },
+  },
 })
