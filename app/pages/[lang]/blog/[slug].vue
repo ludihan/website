@@ -11,29 +11,19 @@ const route = useRoute()
 const { lang, dict } = useLocale()
 const slug = computed(() => String(route.params.slug ?? ''))
 
-const { data: post } = await useAsyncData(
-  () => `blog-post-${lang.value}-${slug.value}`,
-  async () => {
-    const doc = await queryCollection('blog')
-      .path(`/${lang.value}/blog/${slug.value}`)
-      .first()
-    if (!doc || doc.draft) return null
-    return doc
-  },
+const { data, error } = await useFetch(
+  () => `/api/blog/${lang.value}/${slug.value}`,
+  { key: () => `blog-post-${lang.value}-${slug.value}` },
 )
 
-if (!post.value) {
+if (error.value || !data.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-const { data: posts } = await useBlogPosts(lang)
-
-const currentIndex = computed(() => posts.value.findIndex(p => p.slug === slug.value))
-const currentSummary = computed(() => posts.value[currentIndex.value])
-const minutes = computed(() => currentSummary.value?.minutes ?? 1)
-// Posts are sorted newest first, so the next index is the older post.
-const newer = computed(() => (currentIndex.value > 0 ? posts.value[currentIndex.value - 1] : undefined))
-const older = computed(() => (currentIndex.value >= 0 ? posts.value[currentIndex.value + 1] : undefined))
+const post = computed(() => data.value?.post)
+const minutes = computed(() => data.value?.minutes ?? 1)
+const newer = computed(() => data.value?.newer)
+const older = computed(() => data.value?.older)
 
 const publishedIso = computed(() =>
   post.value?.date ? new Date(post.value.date).toISOString() : undefined,

@@ -28,6 +28,11 @@ function extractText(node: unknown): string {
   return ''
 }
 
+export function estimateReadingMinutes(body: unknown): number {
+  const words = extractText(body).split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(words / 200))
+}
+
 export async function getServerPosts(event: H3Event, lang: Locale): Promise<ServerBlogPost[]> {
   const prefix = `/${lang}/blog/`
   const docs = await queryCollection(event, 'blog')
@@ -36,17 +41,14 @@ export async function getServerPosts(event: H3Event, lang: Locale): Promise<Serv
 
   return docs
     .filter(doc => !doc.draft)
-    .map((doc) => {
-      const words = extractText(doc.body).split(/\s+/).filter(Boolean).length
-      return {
-        slug: doc.path.startsWith(prefix) ? doc.path.slice(prefix.length) : doc.path.split('/').pop() ?? '',
-        path: doc.path,
-        title: doc.title,
-        date: doc.date,
-        description: doc.description,
-        minutes: Math.max(1, Math.ceil(words / 200)),
-      }
-    })
+    .map(doc => ({
+      slug: doc.path.startsWith(prefix) ? doc.path.slice(prefix.length) : doc.path.split('/').pop() ?? '',
+      path: doc.path,
+      title: doc.title,
+      date: doc.date,
+      description: doc.description,
+      minutes: estimateReadingMinutes(doc.body),
+    }))
     .sort((a, b) => {
       const ta = a.date ? new Date(a.date).getTime() : 0
       const tb = b.date ? new Date(b.date).getTime() : 0
