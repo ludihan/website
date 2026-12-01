@@ -10,21 +10,19 @@ export interface OgCard {
   subtitle: string
 }
 
-// Satori can't read woff2, and Google Fonts serves a full TTF to clients that don't ask for
-// woff2. Each font is downloaded once per build, however many images use it.
-const fonts = new Map<string, Promise<ArrayBuffer>>()
+// Vendored Inter TTFs in `server/assets/fonts/` keep OG image builds deterministic and offline-safe.
+const fonts = new Map<number, Promise<Buffer>>()
 
-function loadFont(family: string, weight: number) {
-  const key = `${family}:${weight}`
-  let font = fonts.get(key)
+function loadFont(weight: 400 | 700): Promise<Buffer> {
+  let font = fonts.get(weight)
   if (!font) {
     font = (async () => {
-      const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family}:wght@${weight}`)).text()
-      const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1]
-      if (!url) throw new Error(`Could not load ${family} ${weight} for the Open Graph images`)
-      return (await fetch(url)).arrayBuffer()
+      const storage = useStorage('assets:server')
+      const data = await storage.getItemRaw<Buffer | Uint8Array>(`fonts/inter-${weight}.ttf`)
+      if (!data) throw new Error(`Missing vendored font fonts/inter-${weight}.ttf for Open Graph images`)
+      return Buffer.isBuffer(data) ? data : Buffer.from(data)
     })()
-    fonts.set(key, font)
+    fonts.set(weight, font)
   }
   return font
 }
@@ -33,7 +31,7 @@ function loadFont(family: string, weight: number) {
 // a hairline header row and the title set large, bold and tight.
 export async function renderOgPng({ kicker, title, subtitle }: OgCard): Promise<Uint8Array> {
   const host = new URL(site.url).host
-  const [regular, bold] = await Promise.all([loadFont('Inter', 400), loadFont('Inter', 700)])
+  const [regular, bold] = await Promise.all([loadFont(400), loadFont(700)])
   const paper = '#f1efe9'
 
   const vnode = {

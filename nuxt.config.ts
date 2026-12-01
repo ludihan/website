@@ -47,8 +47,21 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 700] },
-      { name: 'Geist Mono', provider: 'google', weights: [400, 700] },
+      {
+        name: 'Inter',
+        provider: 'google',
+        weights: ['400 700'],
+        styles: ['normal'],
+        subsets: ['latin'],
+        variableAxis: { opsz: [[14, 32]] },
+      },
+      {
+        name: 'Geist Mono',
+        provider: 'google',
+        weights: [400, 700],
+        styles: ['normal'],
+        subsets: ['latin'],
+      },
     ],
   },
 
