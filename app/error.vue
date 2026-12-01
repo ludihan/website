@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
-import { defaultLocale, getDictionary, locales } from '#shared/utils/i18n'
+import { defaultLocale, getDictionary, hasLocale, locales, type Locale } from '#shared/utils/i18n'
 import { site } from '#shared/data/profile'
 
 defineProps<{
   error: NuxtError
 }>()
+
+const route = useRoute()
+
+const activeLang = computed<Locale>(() => {
+  const segment = route.path.split('/')[1] ?? ''
+  return hasLocale(segment) ? segment : defaultLocale
+})
 
 const hasEnPosts = useHasBlogPosts('en')
 const hasPtPosts = useHasBlogPosts('pt')
@@ -22,9 +29,9 @@ const hideOthers = locales
   .map(l => `html:not([lang="${l}"]) [data-lang="${l}"]{display:none}`)
   .join('')
 
-useHead({
+useHead(() => ({
   htmlAttrs: {
-    lang: defaultLocale,
+    lang: activeLang.value,
   },
   title: `404 | ${site.name}`,
   meta: [
@@ -44,7 +51,7 @@ useHead({
   style: [
     { innerHTML: hideOthers },
   ],
-})
+}))
 </script>
 
 <template>
