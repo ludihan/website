@@ -12,7 +12,7 @@ export const site = {
 }
 
 export const skills = {
-  languages: ['TypeScript', 'JavaScript', 'Go', 'Rust', 'Python', 'Java', 'C', 'Elixir', 'SQL'],
+  languages: ['TypeScript', 'JavaScript', 'Go', 'Rust', 'Python', 'PHP', 'Java', 'C', 'Elixir', 'SQL'],
   frontend: ['React', 'Next.js', 'Svelte / SvelteKit', 'Tailwind CSS', 'Vite'],
   backend: ['Node.js', 'Go', 'Django', 'Phoenix', 'PostgreSQL', 'SQLite', 'RabbitMQ'],
   mobile: ['React Native / Expo', 'Kotlin', 'Jetpack Compose'],
@@ -74,7 +74,7 @@ export const profileText: Record<Locale, ProfileText> = {
     lead: 'I build web applications end to end: React and Next.js front-ends, Node.js, Go and Python back-ends, databases and the Linux/Docker tooling around them. Computer Science graduate based in Manaus, Brazil.',
     facts: [
       { label: 'Based in', value: 'Manaus, Amazonas, Brazil (UTC−4)' },
-      { label: 'Now', value: 'IT assistant at Masf Refeições' },
+      { label: 'Now', value: 'Full-stack developer at Masf Refeições' },
       { label: 'Education', value: 'B.Sc. Computer Science, UNIFOR' },
       { label: 'Languages', value: 'English, Portuguese' },
     ],
@@ -90,20 +90,21 @@ export const profileText: Record<Locale, ProfileText> = {
     roles: [
       {
         org: 'Masf Refeições',
-        title: 'IT Assistant',
+        title: 'Full-Stack Developer',
         period: 'Jun. 2026 – present',
         place: 'Manaus, Brazil',
-        summary: 'Work as an IT assistant and develop web applications and internal tools.',
-        stack: ['Svelte', 'SvelteKit', 'React', 'Next.js', 'Tailwind CSS', 'Node.js', 'Go'],
+        summary:
+          'Designed and built an internal IT and maintenance ticketing system (198–286 tickets/month) with an admin dashboard, anonymous reporting and HMAC-hashed tracking. Build and maintain full-stack web applications and internal tools across company departments, covering requirements, database modeling, security and production reliability.',
+        stack: ['TypeScript', 'React', 'Next.js', 'SvelteKit', 'Tailwind CSS', 'Node.js', 'Go', 'PHP', 'PostgreSQL', 'SQLite'],
       },
       {
-        org: 'FIOTEC / FIOCRUZ',
-        title: 'Full-Stack Web Developer Intern',
+        org: 'Oswaldo Cruz Foundation (FIOCRUZ) / FIOTEC',
+        title: 'Full-Stack Developer Intern',
         period: 'May 2025 – Dec. 2025',
-        place: 'Eusébio, Brazil (remote)',
+        place: 'Eusébio, Brazil (hybrid)',
         summary:
-          'Front-end developer on Helper, a laboratory-support web app that automates the analysis of RT-qPCR run files, significantly cutting the time specialists spent on manual analysis.',
-        stack: ['React', 'Vite', 'Tailwind CSS', 'Django'],
+          'Developed responsive front-end interfaces for Helper, a laboratory-support web app for automated analysis of RT-qPCR run files, and integrated them with a Django REST API and PostgreSQL in a Docker-containerized environment, significantly cutting manual analysis time for laboratory specialists.',
+        stack: ['React', 'Vite', 'Tailwind CSS', 'Django', 'PostgreSQL', 'Docker'],
       },
     ],
     educationTitle: 'Education',
@@ -198,7 +199,7 @@ export const profileText: Record<Locale, ProfileText> = {
     lead: 'Construo aplicações web de ponta a ponta: front-ends em React e Next.js, back-ends em Node.js, Go e Python, bancos de dados e o ferramental de Linux/Docker ao redor. Bacharel em Ciência da Computação, baseado em Manaus.',
     facts: [
       { label: 'Localização', value: 'Manaus, Amazonas, Brasil (UTC−4)' },
-      { label: 'Atualmente', value: 'Assistente de TI na Masf Refeições' },
+      { label: 'Atualmente', value: 'Desenvolvedor full-stack na Masf Refeições' },
       { label: 'Formação', value: 'Bacharel em Ciência da Computação, UNIFOR' },
       { label: 'Idiomas', value: 'Inglês, Português' },
     ],
@@ -214,20 +215,21 @@ export const profileText: Record<Locale, ProfileText> = {
     roles: [
       {
         org: 'Masf Refeições',
-        title: 'Assistente de TI',
+        title: 'Desenvolvedor Full-Stack',
         period: 'jun. 2026 – atual',
         place: 'Manaus, Brasil',
-        summary: 'Atuo como assistente de TI e desenvolvo aplicações web e ferramentas internas.',
-        stack: ['Svelte', 'SvelteKit', 'React', 'Next.js', 'Tailwind CSS', 'Node.js', 'Go'],
+        summary:
+          'Projetei e desenvolvi o sistema interno de chamados de TI e manutenção (198–286 chamados/mês), com painel administrativo, denúncias anônimas e rastreamento via hash HMAC. Desenvolvo e mantenho aplicações web full-stack e ferramentas internas entre os setores da empresa, cobrindo requisitos, modelagem de banco de dados, segurança e sustentação em produção.',
+        stack: ['TypeScript', 'React', 'Next.js', 'SvelteKit', 'Tailwind CSS', 'Node.js', 'Go', 'PHP', 'PostgreSQL', 'SQLite'],
       },
       {
-        org: 'FIOTEC / FIOCRUZ',
-        title: 'Estagiário de Desenvolvimento Web Full-Stack',
+        org: 'Fundação Oswaldo Cruz (FIOCRUZ) / FIOTEC',
+        title: 'Estagiário em Desenvolvimento Full-Stack',
         period: 'mai. 2025 – dez. 2025',
-        place: 'Eusébio, Brasil (remoto)',
+        place: 'Eusébio, Brasil (híbrido)',
         summary:
-          'Desenvolvedor front-end do Helper, uma aplicação web de apoio laboratorial que automatiza a análise de arquivos de corridas de RT-qPCR, reduzindo significativamente o tempo de análise manual dos especialistas.',
-        stack: ['React', 'Vite', 'Tailwind CSS', 'Django'],
+          'Desenvolvi interfaces front-end responsivas para o Helper, aplicação web de suporte laboratorial para análise automatizada de arquivos de corridas RT-qPCR, integrando o front-end à API REST em Django e PostgreSQL em ambiente containerizado com Docker, reduzindo significativamente o tempo de análise manual dos especialistas.',
+        stack: ['React', 'Vite', 'Tailwind CSS', 'Django', 'PostgreSQL', 'Docker'],
       },
     ],
     educationTitle: 'Formação',
