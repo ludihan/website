@@ -9,9 +9,20 @@ export default <RouterConfig>{
     if (to.hash) {
       const samePage = to.path === from.path
       const reducedMotion = import.meta.client && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const behavior = samePage && !reducedMotion ? 'smooth' : 'instant'
+
+      if (to.hash === '#top') {
+        return { top: 0, behavior }
+      }
+
+      const top = import.meta.client
+        ? Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+        : 0
+
       return {
         el: to.hash,
-        behavior: samePage && !reducedMotion ? 'smooth' : 'instant',
+        top,
+        behavior,
       }
     }
 
