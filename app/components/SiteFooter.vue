@@ -19,6 +19,14 @@ const channels = [
 ]
 
 const year = new Date().getFullYear()
+
+function scrollToTop(event: MouseEvent) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })
+  if (event.currentTarget instanceof HTMLElement) {
+    event.currentTarget.blur()
+  }
+}
 </script>
 
 <template>
@@ -57,7 +65,7 @@ const year = new Date().getFullYear()
         <a :href="`/${lang}/blog/rss.xml`">RSS</a>
       </p>
       <p class="colophon-top">
-        <a href="#content">{{ ui.top }} ↑</a>
+        <a href="#top" @click.prevent="scrollToTop">{{ ui.top }} ↑</a>
       </p>
     </div>
   </footer>
