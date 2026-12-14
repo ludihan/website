@@ -752,13 +752,13 @@ ul {
 /* The numeral and the project name stand on one baseline. */
 .project {
   align-items: first baseline;
-  margin-top: round(clamp(4.5rem, 9vw, 8rem), var(--u));
+  margin-top: round(clamp(3rem, 5.5vw, 5rem), var(--u));
   padding-top: calc(var(--u) * 2 - 3px);
   border-top: 3px solid var(--ink);
 }
 
 .page-head + .projects .project:first-child {
-  margin-top: round(clamp(2.5rem, 5vw, 4rem), var(--u));
+  margin-top: round(clamp(1.75rem, 3.5vw, 2.5rem), var(--u));
 }
 
 .project-side {
@@ -769,7 +769,7 @@ ul {
   display: block;
   margin-left: -0.05em;
   color: var(--blue);
-  font-size: clamp(4rem, 1.5rem + 7vw, 9rem);
+  font-size: clamp(3.5rem, 1.5rem + 5.5vw, 7.5rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.06em;
@@ -777,11 +777,20 @@ ul {
 }
 
 .project-side .facts {
-  margin-top: round(2rem, var(--u));
+  gap: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 3);
 }
 
 .project-main {
   grid-column: 4 / 13;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.project-head {
+  grid-column: 1 / -1;
 }
 
 .project-head h2 {
@@ -792,14 +801,16 @@ ul {
 }
 
 .project-head p {
-  margin-top: round(0.6rem, var(--u));
+  margin-top: var(--u);
   color: var(--ink);
   font-size: var(--t-2);
   letter-spacing: -0.015em;
+  --lh: 1.25;
 }
 
 .project-media {
-  margin-top: round(2rem, var(--u));
+  grid-column: 1 / 6;
+  margin-top: calc(var(--u) * 3);
 }
 
 /*
@@ -807,29 +818,22 @@ ul {
  * and its row of previews always fit on one screen together.
  */
 .project-media .showcase {
-  max-width: min(100%, 88svh);
+  max-width: min(100%, 72svh);
 }
 
 .project-text {
+  grid-column: 6 / 10;
   display: grid;
-  align-items: baseline;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  row-gap: round(1.5rem, var(--u));
-  margin-top: round(2rem, var(--u));
+  grid-template-columns: 1fr;
+  row-gap: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 3);
 }
 
 .project-desc {
-  grid-column: 1 / 5;
   max-width: 60ch;
   color: var(--ink);
-  font-size: var(--t-2);
-  letter-spacing: -0.015em;
-  --lh: 1.25;
-}
-
-.project-text > div {
-  grid-column: 5 / 10;
+  font-size: var(--t-1);
+  --lh: 1.5;
 }
 
 .project-features {
@@ -841,7 +845,7 @@ ul {
 .project-features li {
   display: grid;
   grid-template-columns: 2.25rem minmax(0, 1fr);
-  padding: calc(var(--u) * 1.5 - 1px) 0 calc(var(--u) * 1.5);
+  padding: calc(var(--u) - 1px) 0 var(--u);
   border-top: 1px solid var(--rule);
   counter-increment: feature;
 }
@@ -902,12 +906,12 @@ ul {
 
 .filmstrip {
   display: flex;
-  gap: round(0.75rem, var(--u));
-  margin-top: round(0.75rem, var(--u));
+  gap: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 2);
 }
 
 .filmstrip button {
-  width: 5.5rem;
+  width: 4.5rem;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -1363,6 +1367,34 @@ div[data-lang] {
   display: contents;
 }
 
+/* ---------- Medium screens ---------- */
+
+@media (max-width: 1100px) {
+  .project-media,
+  .project-text {
+    grid-column: 1 / -1;
+  }
+
+  .project-media .showcase {
+    max-width: min(100%, 64svh);
+  }
+
+  .project-text {
+    align-items: baseline;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: calc(var(--u) * 2);
+  }
+
+  .project-desc {
+    grid-column: 1 / 5;
+  }
+
+  .project-text > div {
+    grid-column: 5 / 10;
+  }
+}
+
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 800px) {
@@ -1504,18 +1536,26 @@ div[data-lang] {
   }
 
   .project {
-    row-gap: round(1.5rem, var(--u));
+    row-gap: calc(var(--u) * 3);
+  }
+
+  .project-no {
+    font-size: clamp(2.5rem, 10vw, 4rem);
   }
 
   .project-side {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--gutter);
+    grid-template-columns: 1fr;
+    gap: calc(var(--u) * 2);
     align-items: start;
   }
 
   .project-side .facts {
     margin: 0;
+  }
+
+  .project-main {
+    grid-template-columns: 1fr;
   }
 
   .project-text {
